@@ -1,0 +1,14 @@
+{
+  "title": "Prayer Walking Guide",
+  "intro": "Prayer walking is simply praying for the places and people around you as you walk past them. We believe prayer matters, and that neighborhoods can change when God's people pray for them.",
+  "verse": "I have given you every place where the sole of your foot will tread, just as I promised to Moses.",
+  "verseRef": "Joshua 1:3",
+  "promise": "God promised Joshua the ground beneath his feet. As we walk and pray, we ask God to bring His peace and goodness to every street we cover.",
+  "appLine": "This app maps your route as you walk and shows where you have prayed, along with where others from our church have prayed, so together we can watch our community being covered in prayer.",
+  "whatToPray": "Pray as the Spirit leads as you pass each home. If you know the people who live there, pray for them by name. If you don't, remember that God knows them, and He hears your prayers for them.",
+  "walks": [
+    { "name": "With neighbors or your small group", "text": "Invite people who live near you. Pick a regular day, time, and starting spot, then walk and pray through your streets together." },
+    { "name": "With your family", "text": "Bring your spouse and kids, and pray together for the other families and people in your neighborhood." },
+    { "name": "Alone", "text": "Walk your neighborhood and pray on your own. Go whenever it fits your schedule, though a set day and time each week helps you keep going." }
+  ]
+}

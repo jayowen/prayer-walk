@@ -1,0 +1,118 @@
+{
+  "themes": [
+    "Comfort",
+    "Mission",
+    "The City",
+    "Revival",
+    "Healing",
+    "Peace",
+    "Justice",
+    "Unity",
+    "Love",
+    "Prayer"
+  ],
+  "passages": [
+    {
+      "id": "ps23",
+      "theme": "Comfort",
+      "title": "The Lord is my shepherd",
+      "ref": "Psalm 23"
+    },
+    {
+      "id": "ps121",
+      "theme": "Comfort",
+      "title": "I lift up my eyes",
+      "ref": "Psalm 121"
+    },
+    {
+      "id": "ps46",
+      "theme": "Comfort",
+      "title": "A very present help",
+      "ref": "Psalm 46:1-11"
+    },
+    {
+      "id": "mt5",
+      "theme": "Mission",
+      "title": "A city on a hill",
+      "ref": "Matthew 5:14-16"
+    },
+    {
+      "id": "jer29",
+      "theme": "The City",
+      "title": "Seek the welfare of the city",
+      "ref": "Jeremiah 29:4-7"
+    },
+    {
+      "id": "2ch7",
+      "theme": "Revival",
+      "title": "If my people pray",
+      "ref": "2 Chronicles 7:14"
+    },
+    {
+      "id": "ps127",
+      "theme": "The City",
+      "title": "Unless the Lord builds the house",
+      "ref": "Psalm 127:1"
+    },
+    {
+      "id": "is61",
+      "theme": "Healing",
+      "title": "Beauty for ashes",
+      "ref": "Isaiah 61:1-4"
+    },
+    {
+      "id": "mt9",
+      "theme": "Mission",
+      "title": "The harvest is plentiful",
+      "ref": "Matthew 9:35-38"
+    },
+    {
+      "id": "lk10",
+      "theme": "Mission",
+      "title": "Sent two by two",
+      "ref": "Luke 10:1-9"
+    },
+    {
+      "id": "php4",
+      "theme": "Peace",
+      "title": "Do not be anxious",
+      "ref": "Philippians 4:6-7"
+    },
+    {
+      "id": "mic6",
+      "theme": "Justice",
+      "title": "Do justice, love kindness",
+      "ref": "Micah 6:8"
+    },
+    {
+      "id": "jn17",
+      "theme": "Unity",
+      "title": "That they may be one",
+      "ref": "John 17:20-23"
+    },
+    {
+      "id": "acts17",
+      "theme": "The City",
+      "title": "He is not far from us",
+      "ref": "Acts 17:24-28"
+    },
+    {
+      "id": "rom12",
+      "theme": "Love",
+      "title": "Let love be genuine",
+      "ref": "Romans 12:9-21"
+    },
+    {
+      "id": "col4",
+      "theme": "Prayer",
+      "title": "Continue steadfastly in prayer",
+      "ref": "Colossians 4:2-6"
+    },
+    {
+      "id": "ps122",
+      "theme": "Peace",
+      "title": "Pray for peace",
+      "ref": "Psalm 122:6-9"
+    }
+  ]
+}

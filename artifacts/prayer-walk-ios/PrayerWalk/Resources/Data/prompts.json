@@ -1,0 +1,12 @@
+{
+  "themes": ["Salvation", "Marriages", "Health", "Kids and students", "Provision", "Repentance", "Unity of believers"],
+  "prompts": [
+    { "id": "salvation", "theme": "Salvation", "title": "Salvation", "body": "For the people in this home to know Jesus. Pray that each person here would meet Him, trust Him, and follow Him, and that faith would be passed down for generations." },
+    { "id": "marriages", "theme": "Marriages", "title": "Marriages", "body": "For marriages on this street to be strong, faithful, and kind. Pray for healing where there is hurt and for couples to grow closer to each other and to God." },
+    { "id": "health", "theme": "Health", "title": "Health", "body": "For health of body and mind. Pray for healing for anyone who is sick, comfort for anyone who is grieving, and peace for anyone carrying worry or fear." },
+    { "id": "kids-students", "theme": "Kids and students", "title": "Kids and students", "body": "For the children and students who live here. Pray for their safety, friendships, and hope, for wisdom for their parents, and that they would come to know how deeply God loves them." },
+    { "id": "provision", "theme": "Provision", "title": "Provision", "body": "For work, finances, and daily needs. Pray for open doors for anyone looking for a job, and for neighbors to be generous with one another." },
+    { "id": "repentance", "theme": "Repentance", "title": "Repentance", "body": "For freedom from whatever holds people back. Pray that anger, addiction, and bitterness would lose their grip, and that forgiveness and new life would take their place." },
+    { "id": "unity", "theme": "Unity of believers", "title": "Unity of believers", "body": "For the Christians in this neighborhood to be bold, humble, and united, loving their neighbors well and working together to share the good news of Jesus." }
+  ]
+}

@@ -1,0 +1,638 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Prayer Walk API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: campuses
+  - name: users
+  - name: walks
+  - name: coverage
+  - name: campaigns
+  - name: stories
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "503":
+          description: Database unreachable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /campuses:
+    get:
+      operationId: listCampuses
+      tags: [campuses]
+      summary: List church campuses
+      responses:
+        "200":
+          description: Campuses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Campus"
+  /users/me:
+    get:
+      operationId: getCurrentUser
+      tags: [users]
+      summary: Get the current device profile
+      description: >
+        Read-only. A device with no saved profile or walk gets a default empty
+        profile (all fields null); the row is created by the first PATCH or
+        walk save.
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+    patch:
+      operationId: updateCurrentUser
+      tags: [users]
+      summary: Update the current profile (creates it on first use)
+      description: >
+        Setting name, email, phoneNumber or zipCode to a non-empty value needs
+        a birthDate meeting the minimum profile age, unless the profile already
+        passed that check. Campus-only updates need no birth date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserProfileUpdate"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+    delete:
+      operationId: deleteCurrentUser
+      tags: [users]
+      summary: Permanently delete the current account and all personal data
+      responses:
+        "204":
+          description: Account and personal data deleted
+  /walks:
+    post:
+      operationId: createWalk
+      tags: [walks]
+      summary: Save a completed walk (idempotent on clientWalkId)
+      description: >
+        The server computes the walk's cells from routeJson with the app's hex
+        grid and ignores h3Cells. The route's first and last 200 m and cells
+        past a per-device daily cap stay personal and never reach the public
+        map. A device may save 30 walks per rolling 24 hours (429 after that).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WalkInput"
+      responses:
+        "201":
+          description: Created (or existing walk returned)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Walk"
+        "400":
+          description: Invalid walk (bad route, distance far beyond the route, out-of-bounds fields)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Rate limit or daily walk cap reached; retry later
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listMyWalks
+      tags: [walks]
+      summary: List own walks, newest first
+      parameters:
+        - name: page
+          in: query
+          schema: { type: number, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: number, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        "200":
+          description: Walk page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WalkPage"
+  /walks/stats:
+    get:
+      operationId: getWalkStats
+      tags: [walks]
+      summary: Aggregate personal stats and calendar-day streak
+      parameters:
+        - name: tzOffsetMinutes
+          in: query
+          schema: { type: number, minimum: -840, maximum: 840, default: 0 }
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WalkStats"
+  /walks/community:
+    get:
+      operationId: listCommunityWalks
+      tags: [walks]
+      summary: Community walk feed (routes, reflections and cell counts omitted)
+      parameters:
+        - name: page
+          in: query
+          schema: { type: number, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: number, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        "200":
+          description: Community walk page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityWalkPage"
+  /walks/{id}:
+    get:
+      operationId: getWalk
+      tags: [walks]
+      summary: Own walk detail with covered cells
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Walk detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WalkDetail"
+        "404":
+          description: Not found
+  /coverage:
+    get:
+      operationId: getCoverage
+      tags: [coverage]
+      summary: Coverage cells (community aggregate, or personal when personal=true)
+      parameters:
+        - name: campusId
+          in: query
+          schema: { type: string }
+        - name: personal
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        "200":
+          description: Coverage cells
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CoverageCell"
+  /coverage/stats:
+    get:
+      operationId: getCoverageStats
+      tags: [coverage]
+      summary: Org / campus-wide coverage totals
+      parameters:
+        - name: campusId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Coverage stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CoverageStats"
+  /campaigns/active:
+    get:
+      operationId: getActiveCampaign
+      tags: [campaigns]
+      summary: Active campaign with progress (campus campaign preferred over global)
+      parameters:
+        - name: campusId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Active campaign, if any
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActiveCampaign"
+  /stories:
+    get:
+      operationId: listStories
+      tags: [stories]
+      summary: Approved stories, newest first (hides authors the caller blocked)
+      parameters:
+        - name: campusId
+          in: query
+          schema: { type: string }
+        - name: page
+          in: query
+          schema: { type: number, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: number, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        "200":
+          description: Story page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryPage"
+    post:
+      operationId: createStory
+      tags: [stories]
+      summary: Share a story; it waits for staff review before it is public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StoryInput"
+      responses:
+        "201":
+          description: Story saved, waiting for review
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MyStory"
+        "400":
+          description: Invalid story
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Daily story limit reached
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /stories/mine:
+    get:
+      operationId: listMyStories
+      tags: [stories]
+      summary: The caller's own stories in every status
+      responses:
+        "200":
+          description: The caller's stories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MyStory"
+  /stories/{id}:
+    delete:
+      operationId: deleteStory
+      tags: [stories]
+      summary: Delete one of the caller's own stories
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /stories/{id}/report:
+    post:
+      operationId: reportStory
+      tags: [stories]
+      summary: Report a story; it leaves the feed until staff review it
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StoryReportInput"
+      responses:
+        "204":
+          description: Reported
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /stories/{id}/block:
+    post:
+      operationId: blockStoryAuthor
+      tags: [stories]
+      summary: Hide every story by this story's author from the caller
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Blocked
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /stories/blocks:
+    delete:
+      operationId: clearStoryBlocks
+      tags: [stories]
+      summary: Unblock everyone the caller has blocked
+      responses:
+        "204":
+          description: Cleared
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+        message:
+          type: string
+      required:
+        - status
+    Campus:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    UserProfile:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+        name: { type: ["string", "null"] }
+        campusId: { type: ["string", "null"] }
+        email: { type: ["string", "null"] }
+        phoneNumber: { type: ["string", "null"] }
+        zipCode: { type: ["string", "null"] }
+        ageConfirmed:
+          type: boolean
+          description: >
+            True once the device has given a birth date that meets the minimum
+            profile age. The birth date itself is never returned.
+        canHostWalks:
+          type: boolean
+          description: >
+            True when the stored birth date is at least the minimum hosting age
+            (18). Group-walk hosting must check this on the server.
+    UserProfileUpdate:
+      type: object
+      properties:
+        name: { type: ["string", "null"], maxLength: 120 }
+        campusId: { type: ["string", "null"] }
+        email: { type: ["string", "null"], maxLength: 254 }
+        phoneNumber: { type: ["string", "null"], maxLength: 32 }
+        zipCode: { type: ["string", "null"], maxLength: 10 }
+        birthDate:
+          type: string
+          maxLength: 10
+          description: >
+            YYYY-MM-DD. Required the first time name, email, phoneNumber or
+            zipCode is set to a non-empty value. Checked against the minimum
+            profile age (403 when under it). Stored, but never returned, so
+            hosting a group walk can check the hosting age.
+    WalkInput:
+      type: object
+      required: [clientWalkId, routeJson, distanceMiles, startedAt, endedAt]
+      properties:
+        clientWalkId: { type: string, minLength: 1, maxLength: 80, pattern: "^[A-Za-z0-9_-]+$" }
+        routeJson:
+          type: string
+          maxLength: 1000000
+          description: JSON array of at most 5001 {lat, lng, timestamp?, accuracy?} points
+        h3Cells:
+          type: array
+          maxItems: 5000
+          description: Ignored. Older app builds send it; the server computes cells from routeJson.
+          items: { type: string, pattern: "^h2_(-?\\d+)_(-?\\d+)$" }
+        distanceMiles: { type: number, minimum: 0, maximum: 50 }
+        partySize: { type: number, minimum: 1, maximum: 100, default: 1 }
+        campusId: { type: ["string", "null"] }
+        neighborhood: { type: ["string", "null"], maxLength: 200 }
+        reflection: { type: ["string", "null"], maxLength: 5000 }
+        startedAt: { type: string, format: date-time }
+        endedAt: { type: string, format: date-time }
+    Walk:
+      type: object
+      required: [id, clientWalkId, distanceMiles, partySize, cellCount, startedAt, endedAt]
+      properties:
+        id: { type: string }
+        clientWalkId: { type: string }
+        distanceMiles: { type: number }
+        partySize: { type: number }
+        campusId: { type: ["string", "null"] }
+        neighborhood: { type: ["string", "null"] }
+        reflection: { type: ["string", "null"] }
+        cellCount: { type: number }
+        startedAt: { type: string, format: date-time }
+        endedAt: { type: string, format: date-time }
+    WalkDetail:
+      type: object
+      required: [id, clientWalkId, distanceMiles, partySize, cellCount, startedAt, endedAt, routeJson, h3Cells]
+      properties:
+        id: { type: string }
+        clientWalkId: { type: string }
+        distanceMiles: { type: number }
+        partySize: { type: number }
+        campusId: { type: ["string", "null"] }
+        neighborhood: { type: ["string", "null"] }
+        reflection: { type: ["string", "null"] }
+        cellCount: { type: number }
+        routeJson: { type: string }
+        h3Cells:
+          type: array
+          items: { type: string }
+        startedAt: { type: string, format: date-time }
+        endedAt: { type: string, format: date-time }
+    CommunityWalk:
+      type: object
+      required: [id, distanceMiles, partySize, startedAt, endedAt]
+      properties:
+        id: { type: string }
+        distanceMiles: { type: number }
+        partySize: { type: number }
+        campusId: { type: ["string", "null"] }
+        campusName: { type: ["string", "null"] }
+        cellCount:
+          type: number
+          description: No longer sent (it helped single out a walk on the map). Kept optional so older clients compile.
+        startedAt:
+          type: string
+          format: date-time
+          description: "The walk's calendar date in the church's time zone only, sent as 12:00 UTC on that date."
+        endedAt:
+          type: string
+          format: date-time
+          description: startedAt plus the walk's duration rounded to 5 minutes.
+    WalkPage:
+      type: object
+      required: [walks, page, totalPages, total]
+      properties:
+        walks:
+          type: array
+          items:
+            $ref: "#/components/schemas/Walk"
+        page: { type: number }
+        totalPages: { type: number }
+        total: { type: number }
+    CommunityWalkPage:
+      type: object
+      required: [walks, page, totalPages, total]
+      properties:
+        walks:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityWalk"
+        page: { type: number }
+        totalPages: { type: number }
+        total: { type: number }
+    WalkStats:
+      type: object
+      required: [totalWalks, totalMiles, totalMinutes, totalCells, currentStreak]
+      properties:
+        totalWalks: { type: number }
+        totalMiles: { type: number }
+        totalMinutes: { type: number }
+        totalCells: { type: number }
+        currentStreak: { type: number }
+    CoverageCell:
+      type: object
+      required: [h3Index, walkCount]
+      properties:
+        h3Index: { type: string }
+        walkCount: { type: number }
+    CoverageStats:
+      type: object
+      required: [totalCells, totalWalks, totalMiles, totalWalkers]
+      properties:
+        totalCells: { type: number }
+        totalWalks: { type: number }
+        totalMiles: { type: number }
+        totalWalkers: { type: number }
+    StoryInput:
+      type: object
+      required: [body, showName, guidelinesVersion]
+      properties:
+        body: { type: string, minLength: 1, maxLength: 1000 }
+        walkId: { type: ["string", "null"] }
+        showName:
+          type: boolean
+          description: Show the walker's first name. Otherwise the story says "A walker".
+        guidelinesVersion:
+          type: number
+          minimum: 1
+          description: Version of the posting guidelines the walker accepted.
+    StoryReportInput:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          type: string
+          enum: [inappropriate, private_info, spam, other]
+    Story:
+      type: object
+      required: [id, body, authorLabel, sharedMonth]
+      properties:
+        id: { type: string }
+        body: { type: string }
+        authorLabel:
+          type: string
+          description: A first name, or "A walker".
+        campusName: { type: ["string", "null"] }
+        sharedMonth:
+          type: string
+          description: Year and month the story was shared, YYYY-MM (church time zone).
+    StoryPage:
+      type: object
+      required: [stories, page, totalPages, total]
+      properties:
+        stories:
+          type: array
+          items:
+            $ref: "#/components/schemas/Story"
+        page: { type: number }
+        totalPages: { type: number }
+        total: { type: number }
+    MyStory:
+      type: object
+      required: [id, body, status, showName, createdAt]
+      properties:
+        id: { type: string }
+        body: { type: string }
+        walkId: { type: ["string", "null"] }
+        status:
+          type: string
+          enum: [pending, approved, declined, reported]
+          description: reported means it was approved, then reported, and is off the feed until staff look again.
+        showName: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    ActiveCampaign:
+      type: object
+      required: [hasCampaign, progressPct, coveredCount, targetCount, zoneH3Cells]
+      properties:
+        hasCampaign: { type: boolean }
+        id: { type: ["string", "null"] }
+        name: { type: ["string", "null"] }
+        goalPct: { type: ["number", "null"] }
+        campusId: { type: ["string", "null"] }
+        progressPct: { type: number }
+        coveredCount: { type: number }
+        targetCount: { type: number }
+        zoneH3Cells:
+          type: array
+          items: { type: string }

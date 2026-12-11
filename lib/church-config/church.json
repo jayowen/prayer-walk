@@ -1,0 +1,60 @@
+{
+  "church": {
+    "name": "Example Church",
+    "website": "https://example.org",
+    "privacyEmail": "privacy@example.org",
+    "supportEmail": "support@example.org",
+    "timeZone": "America/Chicago"
+  },
+  "app": {
+    "name": "Prayer Walk",
+    "scheme": "prayer-walk",
+    "iosBundleId": "org.example.prayerwalk",
+    "appleTeamId": "",
+    "androidPackage": "org.example.prayerwalk",
+    "expoSlug": "prayer-walk",
+    "expoOwner": "",
+    "easProjectId": ""
+  },
+  "api": {
+    "domain": "prayer-walk.example.org"
+  },
+  "brand": {
+    "background": "#212125",
+    "card": "#2C2C31",
+    "text": "#F9F7F4",
+    "muted": "#9A9AA0",
+    "accent": "#2B5F7E",
+    "accentLight": "#3A7CA5",
+    "accentText": "#7FB8DC"
+  },
+  "map": {
+    "referenceLatitude": 39.1,
+    "defaultCenter": {
+      "latitude": 39.0997,
+      "longitude": -94.5786
+    }
+  },
+  "campuses": [
+    {
+      "id": "main",
+      "name": "Main Campus",
+      "latitude": 39.0997,
+      "longitude": -94.5786
+    },
+    {
+      "id": "online",
+      "name": "Online"
+    }
+  ],
+  "scripture": {
+    "translation": "Berean Standard Bible (BSB)",
+    "abbreviation": "BSB",
+    "notice": "Scripture quotations are from the Berean Standard Bible (BSB), which is dedicated to the public domain.",
+    "url": "https://berean.bible"
+  },
+  "privacy": {
+    "effectiveDate": "",
+    "hostingProvider": "Railway in the United States"
+  }
+}

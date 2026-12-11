@@ -1,0 +1,10 @@
+{
+  "name": "@workspace/church-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./church.json": "./church.json"
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "walk_cells" ADD COLUMN "is_public" boolean DEFAULT true NOT NULL;
