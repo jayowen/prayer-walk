@@ -92,7 +92,7 @@ pnpm --filter @workspace/api-server test     # database tests need TEST_DATABASE
 
 ## License
 
-[Apache License 2.0](LICENSE). You may use, change and publish this for your church, including in the app stores, at no cost. In return:
+Prayer Walk was created by [Ministry Builders](https://ministrybuilders.com) and is shared under the [Apache License 2.0](LICENSE). You may use, change and publish this for your church, including in the app stores, at no cost. In return:
 
 - **Give credit.** Keep the [NOTICE](NOTICE) file and the license with any copy of the code, and include the NOTICE text wherever your app or website lists open-source credits (for example an "About" or "Open-source licenses" screen).
 - **Say what you changed.** Modified files should carry a note that you changed them.
