@@ -1,0 +1,15 @@
+Prayer Walk
+Copyright 2026 The Prayer Walk authors
+https://github.com/jayowen/prayer-walk
+
+This product includes software from the Prayer Walk project, licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+If you distribute this software or an app built from it, you must keep this
+NOTICE file with the source, and include its attribution text wherever your
+app or documentation shows third-party notices (for example an "Open-source
+licenses" or "About" screen). You may add your own attribution below this
+text, but do not remove it.
+
+The Bible text in content/passage-text.json is the Berean Standard Bible,
+dedicated to the public domain by its publisher (https://berean.bible/terms.htm).

@@ -96,7 +96,7 @@ Keep ids stable once you launch (optional audio files are named after them). Eve
 
 ### Scripture
 
-The default text is the Berean Standard Bible, dedicated to the public domain ([terms](https://berean.bible/terms.htm)). To use another translation, check its license first. Many limit the number of verses an app may include, require exact copyright wording, forbid inclusion in openly licensed (e.g. MIT or Creative Commons) projects, or forbid processing by AI systems, which rules out AI-generated audio. If a license doesn't allow redistribution, keep that text in a private fork, never a public one.
+The default text is the Berean Standard Bible, dedicated to the public domain ([terms](https://berean.bible/terms.htm)). To use another translation, check its license first. Many limit the number of verses an app may include, require exact copyright wording, forbid inclusion in openly licensed (e.g. Apache, MIT or Creative Commons) projects, or forbid processing by AI systems, which rules out AI-generated audio. If a license doesn't allow redistribution, keep that text in a private fork, never a public one.
 
 ## Icons and images
 
@@ -146,3 +146,7 @@ Changes show in the apps within 10 minutes.
 ## Story guidelines
 
 The posting guidelines walkers accept before sharing a story are in the Expo app's `app/share-story.tsx` and the Swift app's `Views/Stories/ShareStoryView.swift`. If you change the wording, raise the version by one in all three places together: `STORY_GUIDELINES_VERSION` in the Expo app's `lib/stories.ts` and the server's `artifacts/api-server/src/lib/stories.ts`, and `guidelinesVersion` in the Swift app's `Services/StoryRules.swift`, so walkers accept the new text.
+
+## Credit (required by the license)
+
+This project is under the Apache License 2.0. Keep the `LICENSE` and `NOTICE` files in your copy, and show the NOTICE attribution wherever your app or site lists open-source credits. You can add your church's own credit below the existing text in `NOTICE`.

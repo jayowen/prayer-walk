@@ -87,12 +87,16 @@ pnpm --filter @workspace/api-server test     # database tests need TEST_DATABASE
 
 - The Bible text in `content/passage-text.json` is the **Berean Standard Bible**, which its publisher dedicated to the public domain on April 30, 2023 ([terms](https://berean.bible/terms.htm)). You may use it freely.
 - To use a different translation, replace the text in `content/passage-text.json` and the `scripture` block in `church.json`, and follow that publisher's rules. Many modern translations limit how many verses an app may include, require a specific copyright notice, or do not allow their text in openly licensed projects or to be read by AI-generated voices. Check before you ship, and keep licensed text out of any public fork.
-- The prayer prompts and guide in `content/` were written for this project and are covered by the MIT license, like the code. Change them freely.
+- The prayer prompts and guide in `content/` were written for this project and are covered by the same Apache 2.0 license as the code. Change them freely.
 - **Audio is not included.** If you add recordings, use voices and text you have the rights to.
 
 ## License
 
-[MIT](LICENSE). You may use, change and publish this for your church, including in the app stores. There is no warranty.
+[Apache License 2.0](LICENSE). You may use, change and publish this for your church, including in the app stores, at no cost. In return:
+
+- **Give credit.** Keep the [NOTICE](NOTICE) file and the license with any copy of the code, and include the NOTICE text wherever your app or website lists open-source credits (for example an "About" or "Open-source licenses" screen).
+- **Say what you changed.** Modified files should carry a note that you changed them.
+- There is no warranty, and the license doesn't let you use anyone's name or logo to promote your app.
 
 ## For developers and AI coding assistants
 
